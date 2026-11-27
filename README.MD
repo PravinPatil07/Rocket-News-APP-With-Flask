@@ -2,7 +2,7 @@
 
 A clean, dark-themed news website built with **Flask** and the **NewsAPI**. It shows top headlines in a rotating hero carousel, a dashboard of featured stories, a searchable Latest News feed, and a For You page with category filters. No sign-up is required.
 
-![Rocket News dashboard](docs/screenshot.png)
+![Rocket News dashboard](docs/Screenshot.png)
 
 ---
 
