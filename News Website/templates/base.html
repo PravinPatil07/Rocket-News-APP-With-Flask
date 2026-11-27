@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Rocket News{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="cosmos"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">🚀</div>
+        <div class="brand-text"><strong>ROCKET</strong><span>NEWS</span></div>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav class="side-nav">
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if active == 'dashboard' }}">
+          <span class="icon">🚀</span> Dashboard
+        </a>
+        <a href="{{ url_for('latest') }}" class="{{ 'active' if active == 'latest' }}">
+          <span class="icon">🗞️</span> Latest News
+        </a>
+        <a href="{{ url_for('for_you') }}" class="{{ 'active' if active == 'for-you' }}">
+          <span class="icon">✨</span> For You
+        </a>
+      </nav>
+
+      <div class="planet"></div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <nav class="tabs">
+          <a href="{{ url_for('dashboard') }}" class="tab {{ 'active' if active == 'dashboard' }}">Dashboard</a>
+          <a href="{{ url_for('latest') }}" class="tab {{ 'active' if active == 'latest' }}">Latest News</a>
+          <a href="{{ url_for('for_you') }}" class="tab {{ 'active' if active == 'for-you' }}">For You</a>
+        </nav>
+      </header>
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

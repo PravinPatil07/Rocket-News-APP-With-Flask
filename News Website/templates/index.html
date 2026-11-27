@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "_macros.html" import news_card, empty_state %}
+{% block title %}Dashboard · Rocket News{% endblock %}
+{% block content %}
+<h1 class="greeting"><span>Today's</span> Top Stories</h1>
+
+{% if error %}
+  <div class="alert">{{ error }}</div>
+{% elif not articles %}
+  {{ empty_state("No headlines right now. Check back soon.") }}
+{% else %}
+
+  {# Hero carousel: first 5 stories #}
+  {% set slides = articles[:5] %}
+  {% set rest = articles[5:] %}
+
+  <section class="slider reveal" id="slider" tabindex="0" aria-roledescription="carousel" aria-label="Top stories">
+    <div class="slides">
+      {% for a in slides %}
+      <article class="slide{% if loop.first %} active{% endif %}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ slides|length }}">
+        {% if a.urlToImage %}
+          <img src="{{ a.urlToImage }}" alt="" loading="{{ 'eager' if loop.first else 'lazy' }}" onerror="this.remove()">
+        {% endif %}
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="eyebrow">{{ a.source.name or 'News' }} · {{ a.publishedAt | timeago }}</span>
+          <h2>{{ a.title }}</h2>
+          {% if a.description %}<p class="desc">{{ a.description }}</p>{% endif %}
+          <a class="btn" href="{{ a.url }}" target="_blank" rel="noopener noreferrer">
+            Read more <span>›</span>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <button class="slider-arrow prev" aria-label="Previous slide">‹</button>
+    <button class="slider-arrow next" aria-label="Next slide">›</button>
+
+    <div class="slider-dots">
+      {% for a in slides %}
+      <button class="dot{% if loop.first %} active{% endif %}" aria-label="Go to slide {{ loop.index }}"></button>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# Two featured cards #}
+  {% if rest|length > 0 %}
+  <section class="grid-2 reveal">
+    {% for a in rest[:2] %}{{ news_card(a, featured=True) }}{% endfor %}
+  </section>
+  {% endif %}
+
+  {# Wide feature card #}
+  {% if rest|length > 2 %}
+  {% set hero = rest[2] %}
+  <section class="wide-card reveal">
+    <div class="wide-text">
+      <span class="eyebrow">{{ hero.source.name or 'Trending' }}</span>
+      <h2>{{ hero.title }}</h2>
+      {% if hero.description %}<p class="desc">{{ hero.description }}</p>{% endif %}
+      <a class="btn" href="{{ hero.url }}" target="_blank" rel="noopener noreferrer">
+        Read more <span>›</span>
+      </a>
+    </div>
+    <svg class="sparkline" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="line" x1="0" x2="1">
+          <stop offset="0" stop-color="#a78bfa"/>
+          <stop offset="1" stop-color="#e879f9"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,170 C60,150 90,160 130,120 S200,100 230,110 S300,40 400,20 L400,180 L0,180Z" fill="url(#fill)"/>
+      <path d="M0,170 C60,150 90,160 130,120 S200,100 230,110 S300,40 400,20" fill="none" stroke="url(#line)" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </section>
+  {% endif %}
+
+  {# Remaining stories as list #}
+  {% if rest|length > 3 %}
+  <section class="list-stack">
+    {% for a in rest[3:] %}
+      {{ news_card(a) }}
+    {% endfor %}
+  </section>
+  {% endif %}
+{% endif %}
+{% endblock %}

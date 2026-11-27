@@ -1,0 +1,20 @@
+{% macro news_card(a, featured=False) %}
+<a class="news-card{% if featured %} featured{% endif %}" href="{{ a.url }}" target="_blank" rel="noopener noreferrer">
+  <div class="news-card-body">
+    <span class="eyebrow">{{ a.source.name or 'News' }}</span>
+    <h3>{{ a.title }}</h3>
+    {% if a.description and not featured %}<p class="desc">{{ a.description }}</p>{% endif %}
+    <span class="meta">{{ a.publishedAt | timeago }}</span>
+  </div>
+  {% if a.urlToImage %}
+    <img src="{{ a.urlToImage }}" alt="" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove()">
+  {% endif %}
+</a>
+{% endmacro %}
+
+{% macro empty_state(message) %}
+<div class="empty-state">
+  <div class="empty-icon">🛰️</div>
+  <p>{{ message }}</p>
+</div>
+{% endmacro %}

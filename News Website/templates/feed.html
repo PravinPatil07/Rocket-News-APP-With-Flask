@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import news_card, empty_state %}
+{% block title %}{{ heading }} · Rocket News{% endblock %}
+{% block content %}
+<h1 class="greeting"><span>{{ heading }}</span></h1>
+
+<div class="toolbar reveal">
+  {% if show_search %}
+  <form method="get" action="{{ url_for('latest') }}" class="search">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search technology, markets, science…" aria-label="Search news">
+    <button type="submit" class="btn">Search</button>
+  </form>
+  {% endif %}
+
+  {% if show_categories %}
+  <div class="chips">
+    {% for c in categories %}
+      <a href="{{ url_for('for_you', category=c) }}" class="chip {{ 'active' if c == category }}">{{ c|capitalize }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+{% if error %}
+  <div class="alert">{{ error }}</div>
+{% elif not articles %}
+  {{ empty_state("No stories matched. Try a different search or topic.") }}
+{% else %}
+  <section class="feed-grid">
+    {% for a in articles %}
+      <div class="reveal">{{ news_card(a) }}</div>
+    {% endfor %}
+  </section>
+
+  <nav class="pager">
+    {% if page > 1 %}
+      <a class="btn ghost" href="{{ url_for(request.endpoint, page=page-1, q=q or None, category=category or None) }}">‹ Previous</a>
+    {% endif %}
+    <span class="page-num">Page {{ page }}</span>
+    {% if has_next %}
+      <a class="btn" href="{{ url_for(request.endpoint, page=page+1, q=q or None, category=category or None) }}">Next ›</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endblock %}
